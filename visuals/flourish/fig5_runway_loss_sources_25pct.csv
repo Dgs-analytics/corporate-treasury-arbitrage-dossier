@@ -1,0 +1,4 @@
+regime,allocation_pct,n_windows,treasury_effect_months,revenue_effect_months,interaction_months
+BEAR,25.0,104,-3.2748,-0.2256,0.0046
+SIDEWAYS,25.0,81,-0.4823,-0.27,0.0023
+BULL,25.0,271,8.7324,0.0379,-0.0071

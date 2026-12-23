@@ -1,0 +1,25 @@
+input,value,kind,source_or_derivation
+trailing_monthly_revenue_usd,88795.75,OBSERVED,"mean of 2026-07, 2026-08, 2026-09 from v_monthly_revenue"
+crypto_revenue_share_crm_label,0.3971801202947964,OBSERVED,WEB3_CRYPTO share of the same 3 months
+crypto_revenue_share_cohort_detected,0.0785,OBSERVED,"HIGH + MODERATE sensitivity cohorts, v_cohort_revenue_exposure"
+monthly_logo_churn,0.023456666666666667,OBSERVED,"mean of the last 12 complete months, v_monthly_logo_churn"
+monthly_new_logo_rate,0.02712384851586489,OBSERVED,53 signups in 12 months / 12 / mean accounts at month start
+btc_history_first_date,2017-01-01,OBSERVED,"btc_daily, origin REAL_MARKET_DATA"
+btc_history_last_date,2026-09-30,OBSERVED,btc_daily
+windows_replayed,456,OBSERVED,"12-month windows, a new start every 7 days"
+independent_windows_approx,8.9,OBSERVED,history length divided by window length: the real sample size
+lag_profile_lags_used,9,ESTIMATED,"script 03, 04_distributed_lag_profile.csv"
+channel_long_run_effect,2.71312306,ESTIMATED,"script 03, 06_lag_summary.csv"
+channel_long_run_ci90_low,2.47461871,ESTIMATED,script 03 block bootstrap
+channel_long_run_ci90_high,2.88778283,ESTIMATED,script 03 block bootstrap
+channel_peak_lag_days,4,ESTIMATED,script 03
+opex_multiple_of_revenue,1.25,ASSUMED,ILLUSTRATIVE ASSUMPTION: the ledger holds no cost data
+starting_runway_months,24,ASSUMED,ILLUSTRATIVE ASSUMPTION: the ledger holds no cash data
+new_logo_replacement_share,1.0,ASSUMED,share of the observed new-logo rate that continues
+runway_floor_months,6,ASSUMED,ILLUSTRATIVE ASSUMPTION: policy floor
+allocation_levels,0%; 5%; 10%; 25%; 50%,ASSUMED,share of the reserve held in BTC
+added_breach_tolerance,0.05,ASSUMED,risk appetite for the allocation limit
+bear_threshold,-0.25,SETTING,12-month BTC return at or below this = BEAR
+bull_threshold,0.25,SETTING,12-month BTC return at or above this = BULL
+implied_starting_reserve_usd,532774.5,DERIVED,starting runway x month-0 net burn
+implied_monthly_opex_usd,110994.6875,DERIVED,opex multiple x trailing revenue

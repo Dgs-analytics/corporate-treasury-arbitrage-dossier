@@ -1,0 +1,7 @@
+series,form,n_obs,adf_p,kpss_p,adf_rejects_unit_root,kpss_rejects_stationarity,note
+btc_log_return,level,3559,0,0.1,True,False,
+btc_log_return,diff1,3558,2.102403877e-30,0.1,True,False,
+log_spend_WEB3_CRYPTO,level,2099,2.882581383e-29,0.1,True,False,
+log_spend_WEB3_CRYPTO,diff1,2098,8.491962954e-29,0.1,True,False,
+log_spend_GENERAL_B2B,level,2099,1.036376564e-29,0.1,True,False,
+log_spend_GENERAL_B2B,diff1,2098,2.050728674e-27,0.1,True,False,

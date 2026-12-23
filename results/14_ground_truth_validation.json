@@ -1,0 +1,63 @@
+{
+  "status": "RUN",
+  "btc_origin": "REAL_MARKET_DATA",
+  "data_notice": "Spend data is synthetic. A PASS means the method recovers a channel the simulation planted. It is not a market finding.",
+  "planted": {
+    "modal_lag": 4,
+    "planted_mean_lag_full": 4.851116,
+    "planted_mean_lag_cut_at_k": 4.749707093088825,
+    "k_used": 9,
+    "mean_elasticity": 3.0
+  },
+  "pass_marks": {
+    "V1_exposed_channel_detected": "WEB3_CRYPTO: HAC Granger p < 0.05 AND permutation p < 0.05",
+    "V2_placebo_clean": "GENERAL_B2B: HAC Granger p >= 0.05 AND permutation p >= 0.05 (a 5 percent false alarm risk is built in)",
+    "V3_peak_lag": "recovered peak lag within 1 day of the planted modal lag",
+    "V4_mean_lag": "planted mean lag, cut at the K lags the profile keeps, inside the 90 percent block-bootstrap interval of the recovered mean lag",
+    "V5_shape": "correlation between recovered and planted lag weights over lags 1 to 10 is at least 0.90",
+    "V6_elasticity": "recovered long-run effect within 25 percent of the planted mean elasticity",
+    "V7_no_anticipation": "WEB3_CRYPTO lead test p >= 0.05 (future BTC must not predict spend)",
+    "V8_cohort_dose_response": "holdout long-run effect ordered HIGH >= MODERATE >= NO_DETECTABLE",
+    "V9_cohort_precision": "at least 80 percent of HIGH and MODERATE accounts are WEB3_CRYPTO in the CRM"
+  },
+  "checks": {
+    "V1_exposed_channel_detected": {
+      "result": "PASS",
+      "detail": "HAC p=5.21e-114, permutation p=0.0010"
+    },
+    "V2_placebo_clean": {
+      "result": "FAIL",
+      "detail": "HAC p=0.0444, permutation p=0.0480"
+    },
+    "V3_peak_lag": {
+      "result": "PASS",
+      "detail": "recovered 4, planted 4"
+    },
+    "V4_mean_lag": {
+      "result": "PASS",
+      "detail": "planted cut at K=9: 4.75 (uncut 4.85), recovered 4.84 [4.66, 4.99]"
+    },
+    "V5_shape": {
+      "result": "PASS",
+      "detail": "correlation 0.984 over lags 1 to 9"
+    },
+    "V6_elasticity": {
+      "result": "PASS",
+      "detail": "recovered 2.71, planted mean 3.00"
+    },
+    "V7_no_anticipation": {
+      "result": "PASS",
+      "detail": "lead p=0.0845"
+    },
+    "V8_cohort_dose_response": {
+      "result": "PASS",
+      "detail": "HIGH 3.07, MODERATE 2.04, NONE 0.10"
+    },
+    "V9_cohort_precision": {
+      "result": "PASS",
+      "detail": "86.05% of 43 responsive accounts are WEB3_CRYPTO"
+    }
+  },
+  "n_pass": 8,
+  "n_total": 9
+}

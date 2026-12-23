@@ -1,0 +1,11 @@
+vertical,test,order_or_k,statistic,p_value,n_obs,expectation
+WEB3_CRYPTO,granger_hac_wald_btc_to_spend,6,542.7303742,5.210455785e-114,2093,reject
+WEB3_CRYPTO,granger_classical_var_f_btc_to_spend,6,79.1971987,4.528292847e-94,2093,reject
+WEB3_CRYPTO,permutation_circular_shift,6,542.7303742,0.001,999,reject
+WEB3_CRYPTO,lead_test_future_btc_10_days,9,16.56855022,0.08447286187,2089,not reject
+WEB3_CRYPTO,reverse_spend_to_btc,6,3.95606439,0.6826222144,2093,not reject
+GENERAL_B2B,granger_hac_wald_btc_to_spend,1,4.03995944,0.0444348896,2098,not reject
+GENERAL_B2B,granger_classical_var_f_btc_to_spend,1,3.89518022,0.04849044499,2098,not reject
+GENERAL_B2B,permutation_circular_shift,1,4.03995944,0.048,999,not reject
+GENERAL_B2B,lead_test_future_btc_10_days,1,6.97130824,0.7281508279,2089,not reject
+GENERAL_B2B,reverse_spend_to_btc,1,0.05288322,0.8181201136,2098,not reject

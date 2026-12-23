@@ -1,0 +1,9 @@
+# Versions the pipeline was run with (CPython 3.13, Windows, Anaconda-built numpy/pandas/scipy/statsmodels/matplotlib).
+# statsmodels 0.15.0 removed the `verbose` argument of grangercausalitytests -- do not "upgrade" or "downgrade" casually.
+numpy==2.5.4
+pandas==3.1.0
+scipy==1.18.1
+statsmodels==0.15.0
+matplotlib==3.11.2
+yfinance==1.7.0
+requests==2.34.2

@@ -1,0 +1,5 @@
+cohort,holdout_days,mean_accounts_per_day,long_run_effect,se,lo90,hi90
+High sensitivity,1004,4.8108,3.0708,0.5194,2.2165,3.9251
+Moderate sensitivity,1004,11.494,2.0391,0.3259,1.503,2.5752
+No detectable response,1004,54.5627,0.0962,0.1752,-0.192,0.3844
+Insufficient history,1004,71.8317,1.1697,0.1942,0.8502,1.4892

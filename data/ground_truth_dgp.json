@@ -1,0 +1,43 @@
+{
+  "WARNING": "GROUND TRUTH OF THE SYNTHETIC DATA. Only the final validation step of scripts/03_lag_diagnostics.py reads this file.",
+  "rng_seed": 20260601,
+  "exposed_vertical": "WEB3_CRYPTO",
+  "placebo_vertical": "GENERAL_B2B",
+  "kernel_lags_days": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "kernel_weights": [
+    0.015651,
+    0.092121,
+    0.171565,
+    0.199476,
+    0.179158,
+    0.136668,
+    0.093145,
+    0.058456,
+    0.034447,
+    0.019314
+  ],
+  "kernel_modal_lag_days": 4,
+  "kernel_weighted_mean_lag_days": 4.8511,
+  "elasticity_mean_input": 3.0,
+  "elasticity_sd_input": 0.8,
+  "placebo_elasticity": 0.0,
+  "n_accounts_simulated": 360,
+  "n_accounts_live_in_window": 350,
+  "ledger_window": [
+    "2021-01-01",
+    "2026-09-30"
+  ],
+  "btc_history_start": "2017-01-01",
+  "btc_origin": "REAL_MARKET_DATA"
+}

@@ -476,7 +476,7 @@ def fig3(d, ctx):
     other_share = 100 * float(ex.loc[[i for i in ex.index if i not in COHORT_ORDER], "revenue_share"].sum()) if len(ex.index.difference(COHORT_ORDER)) else 0.0
     fig, axes = new_fig("Fig 3  ·  Behavioral cohorts",
                         f"Only {resp_share:.0f}% of revenue sits in cohorts scored as responsive; {unscored_share:.0f}% could not be scored",
-                        "Left: long-run response on out-of-sample days (90% whiskers) and the accounts per day behind it. Right: share of trailing 3-month revenue. "
+                        "Left: long-run response on out-of-sample days (90% whiskers) and the accounts per day behind it. Right: share of trailing 90-day revenue. "
                         "Accounts that joined after the scoring cut-off cannot be scored.",
                         src_note(ctx["demo"], ctx["btc_origin"], "Insufficient-history accounts mix exposed and other customers."
                                  + (f" Not drawn: inverse responders ({other_share:.1f}% of revenue)." if other_share >= 0.05 else "")),

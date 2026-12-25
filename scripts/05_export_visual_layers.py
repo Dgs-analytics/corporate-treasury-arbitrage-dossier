@@ -33,7 +33,8 @@ FIGURES
 | 5      | `fig5_runway_loss_sources.png`     | `fig5_runway_loss_sources.csv`,                   | Grouped bar chart        |
 |        |                                    | `fig5_runway_loss_sources_25pct.csv`              |                          |
 | 6      | `fig6_worst_windows.png`           | `fig6_worst_windows_long.csv`,                    | Line chart               |
-|        |                                    | `fig6_worst_window_1_wide.csv`                    |                          |
+|        |                                    | `fig6_worst_window_1_wide.csv`,                   |                          |
+|        |                                    | `fig6_worst_windows_by_window.csv`                |                          |
 
 Every figure carries the same frame: a figure label, a headline that states the
 finding (every number in it is computed from the result files, never typed in),

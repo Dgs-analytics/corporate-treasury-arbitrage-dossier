@@ -659,7 +659,13 @@ def fig6(d, ctx):
     lax.set_ylim(0, 1)
     tile(lax, 0.0, 0.04, 1.0, 0.92, CORAL if worst_val < RUNWAY_FLOOR else AMBER, f"{worst_val:.1f} months",
          f"Window {worst_rank} at {a_max:.0f}% in Bitcoin.\nWith no Bitcoin: {base_val:.1f} months.", big_size=22)
-    return fig, {"fig6_worst_windows_long.csv": long, "fig6_worst_window_1_wide.csv": w1}
+    # One row per window and month, one column per allocation, plus the floor: the file the interactive chart uses
+    grid = long.assign(col=long.allocation_pct.map(lambda a: f"runway_months_alloc_{int(a)}pct")).pivot_table(
+        index=["window_rank", "window_label", "month"], columns="col", values="runway_months").reset_index()
+    grid.columns.name = None
+    grid = grid[["window_label", "month"] + [f"runway_months_alloc_{int(a)}pct" for a in allocs]].copy()
+    grid["runway_floor_months"] = RUNWAY_FLOOR
+    return fig, {"fig6_worst_windows_long.csv": long, "fig6_worst_window_1_wide.csv": w1, "fig6_worst_windows_by_window.csv": grid}
 
 
 # ----------------------------------------------------------------------------

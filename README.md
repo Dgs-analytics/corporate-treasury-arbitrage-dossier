@@ -1,45 +1,42 @@
+<p align="center">
+  <img src="visuals/design/banner.svg" alt="If Bitcoin falls, how much of our 12-month cash runway do we lose? Chart: cash runway by month in the worst Bitcoin year (window from 2017-12-20, Bitcoin down 81%) with no Bitcoin, 25% and 50% of the reserve in Bitcoin, against the 6-month floor. Model output on a simulated company." width="100%">
+</p>
+
 # corporate-treasury-arbitrage-dossier
 
 > A diagnostic capital allocation risk audit modeling the time-series impact of macroeconomic digital reserve assets on SaaS operational cash runways.
 
 **Strategic Case Study: Corporate Capital Allocation Risk Audit** | by `Dgs-analytics` (D.G.S) | Stack: `Python` (`Pandas`, `Statsmodels`), `SQL`, `Flourish`, `Markdown`
 
+<p align="center">
+  <img src="visuals/design/headline_numbers.svg" alt="Four headline numbers. Recovery check: crypto-customer spend peaks 4 days after a Bitcoin move (a planted effect, so this checks the method). Model: runway lost to the reserve in a bear market at 25% of the reserve in Bitcoin is 3.27 months, and lost revenue adds only 0.23. Model: the largest share of the reserve in Bitcoin with no added breach of the 6-month floor is 26%, set by one window. Observed: 39.7% of revenue comes from customers the CRM calls crypto, against 7.8% from customers whose spend measurably follows Bitcoin." width="100%">
+</p>
+
 A seed-stage SaaS board is considering the MicroStrategy playbook: move part of its idle cash reserve into Bitcoin. This repository answers the question the board should ask first: **if Bitcoin falls, how much of our 12-month cash runway do we lose, and where is the line we should not cross?** It does so in two layers. First it measures whether customer spend follows Bitcoin and after how many days. Then it replays every 12-month stretch of real Bitcoin history against a company that holds part of its reserve in Bitcoin and also earns part of its revenue from customers whose spend follows Bitcoin.
 
+> [!IMPORTANT]
 > ⚠️ **[SYNTHETIC DATA NOTICE]**: The Bitcoin prices are real (`BTC-USD` daily closes, Yahoo Finance). The customer ledger is **simulated** with a fixed random seed, and the Bitcoin-to-spend effect is **planted** in one customer group. So the lag results in Figures 1 to 3 are **recovery checks** (does the method find what was planted?), not market findings. The runway results in Figures 4 to 6 are **model outputs** built on three labelled assumptions (operating cost, starting runway, runway floor). Nothing here says what a real company's customers do.
 
+> [!NOTE]
 > ⚠️ **[SCOPE NOTICE]**: "Arbitrage" in the repository name is a label for a **capital-allocation thesis** (idle cash moved into a reserve asset in the hope of a higher return). It is not a risk-free trade, and nothing here is investment advice.
 
 ## Contents
 
-| # | Section |
-|:---|:---|
-| 1 | [Start here](#start-here) |
-| 2 | [Result at a glance](#result-at-a-glance) |
-| 3 | [How the answer was built](#how-the-answer-was-built) |
-| 4 | [The data: two origins](#the-data-two-origins) |
-| 5 | [The six figures](#the-six-figures) |
-| 6 | [Interactive charts on Flourish](#interactive-charts-on-flourish) |
-| 7 | [Colour key](#colour-key) |
-| 8 | [Validation scorecard](#validation-scorecard) |
-| 9 | [Limits: what this does not prove](#limits-what-this-does-not-prove) |
-| 10 | [Reading guide for the terms](#reading-guide-for-the-terms) |
-| 11 | [Re-run it yourself](#re-run-it-yourself) |
-| 12 | [Repository map](#repository-map) |
-| 13 | [Result file dictionary](#result-file-dictionary) |
-| 14 | [Tools used and not used](#tools-used-and-not-used) |
-| 15 | [Data terms and licence](#data-terms-and-licence) |
+<p align="center">
+<a href="#start-here">Start here</a> &nbsp;·&nbsp; <a href="#result-at-a-glance">Result at a glance</a> &nbsp;·&nbsp; <a href="#how-the-answer-was-built">How the answer was built</a> &nbsp;·&nbsp; <a href="#the-data-two-origins">The data: two origins</a> &nbsp;·&nbsp; <a href="#the-six-figures">The six figures</a> &nbsp;·&nbsp; <a href="#interactive-charts-on-flourish">Interactive charts on Flourish</a> &nbsp;·&nbsp; <a href="#colour-key">Colour key</a> &nbsp;·&nbsp; <a href="#validation-scorecard">Validation scorecard</a> &nbsp;·&nbsp; <a href="#limits-what-this-does-not-prove">Limits: what this does not prove</a> &nbsp;·&nbsp; <a href="#reading-guide-for-the-terms">Reading guide for the terms</a> &nbsp;·&nbsp; <a href="#re-run-it-yourself">Re-run it yourself</a> &nbsp;·&nbsp; <a href="#repository-map">Repository map</a> &nbsp;·&nbsp; <a href="#result-file-dictionary">Result file dictionary</a> &nbsp;·&nbsp; <a href="#tools-used-and-not-used">Tools used and not used</a> &nbsp;·&nbsp; <a href="#data-terms-and-licence">Data terms and licence</a>
+</p>
+
 
 ## Start here
 
 | If you have | Open | What you get |
 |:---|:---|:---|
-| 2 minutes | [`EXECUTIVE_SUMMARY.md`](EXECUTIVE_SUMMARY.md) | The board-level answer, the limit, and the three things to decide first |
-| 10 minutes | [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) | Computed findings, tested limits, recommendations with owners, and what was not tested |
-| 1 minute, visual only | [The six figures](#the-six-figures) | Six annotated charts, each with its one-line finding |
-| Want to hover and click | [Interactive charts on Flourish](#interactive-charts-on-flourish) | Seven public charts (Figure 3 is two charts) |
-| Want to check a number | [Result file dictionary](#result-file-dictionary) | Every number in this repository comes from a small CSV or JSON file in [`results/`](results/) |
-| Want to re-run it | [Re-run it yourself](#re-run-it-yourself) | Five commands, in order |
+| ⏱️ 2 minutes | [`EXECUTIVE_SUMMARY.md`](EXECUTIVE_SUMMARY.md) | The board-level answer, the limit, and the three things to decide first |
+| 📑 10 minutes | [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) | Computed findings, tested limits, recommendations with owners, and what was not tested |
+| 🖼️ 1 minute, visual only | [The six figures](#the-six-figures) | Six annotated charts, each with its one-line finding |
+| 🖱️ Want to hover and click | [Interactive charts on Flourish](#interactive-charts-on-flourish) | Seven public charts (Figure 3 is two charts) |
+| 🔎 Want to check a number | [Result file dictionary](#result-file-dictionary) | Every number in this repository comes from a small CSV or JSON file in [`results/`](results/) |
+| ▶️ Want to re-run it | [Re-run it yourself](#re-run-it-yourself) | Five commands, in order |
 
 ## Result at a glance
 
@@ -118,6 +115,7 @@ Against the 14 days before each of **25** crash days (a daily log return of -6% 
 
 Left: out-of-sample long-run effect by cohort (HIGH 3.07, MODERATE 2.04, NO_DETECTABLE 0.10). The dose-response order holds on days the sorting never saw. Right: the coverage problem. Only **7.8%** of trailing 90-day revenue sits in accounts scored as responsive, while **66.6%** sits in accounts too new to score. The `INSUFFICIENT_HISTORY` group still shows a long-run effect of 1.17, which suggests responsive accounts are hiding inside it. Interactive versions: [Fig 3a](https://public.flourish.studio/visualisation/31321300/) and [Fig 3b](https://public.flourish.studio/visualisation/31321392/).
 
+> [!WARNING]
 > ⚠️ **[THIN EVIDENCE WARNING]**: The cohort-level crash studies are too noisy to read. Only 8 of the 25 crash days fall after `2023-12-31`, so each cohort's crash path is built from 8 events. The holdout regression (Figure 3, left) is the evidence for the cohorts, not the crash paths in `10_event_study_summary.csv`.
 
 ### Figure 4: where is the allocation line?
@@ -195,6 +193,8 @@ Colour follows the entity, never the rank, so a series keeps its colour in every
 | Allocation ramp, darker means less | Dark amber to amber | `#964F00` 5%, `#B26600` 10%, `#CF7D06` 25%, `#E8960F` 50% | Figure 6 lines |
 | Backdrop, card, text | Midnight | `#0A1022`, `#121C3A`, `#F3F5FC` | All figures |
 
+The banner and headline cards in [`visuals/design/`](visuals/design/) use the same palette. They are static images: the banner chart is `window_rank = 1` of `23_worst_windows_monthly.csv` (months 0 to 12 for 0%, 25% and 50% in Bitcoin), and the four card numbers are copied from the table above, so they do not update if the results are re-run.
+
 The indigo and slate pair is close in lightness, so series are also named in legends and hover popups. The figures are made for screen, not print. `scripts/05_export_visual_layers.py --theme light` can draw an optional print set into `visuals/figures_print/`, which is not committed.
 
 ## Validation scorecard
@@ -213,6 +213,7 @@ The nine pass marks are written into `scripts/03_lag_diagnostics.py` before any 
 | `V8_cohort_dose_response` | Holdout effect ordered HIGH, MODERATE, NO_DETECTABLE | PASS | 3.07, 2.04, 0.10 |
 | `V9_cohort_precision` | At least 80% of responsive cohort accounts are `WEB3_CRYPTO` in the CRM | PASS | 86.05% of 43 accounts |
 
+> [!CAUTION]
 > ⚠️ **[OPERATIONAL SYSTEM TRAP]**: Read `V2_placebo_clean` before you trust the other eight. The placebo group, where no effect was planted, tripped the detector at p = 0.044 and 0.048. A 5% false-alarm rate is built into any test at this threshold, so one near-miss is not a scandal. But `08_sensitivity_grid.csv` shows the placebo rejecting in **6 of 10** specification and lag-order combinations (HAC p between 0.003 and 0.095), while the exposed group rejects in **14 of 14**. The HAC test is therefore treated as over-confident for this series, and the permutation p-value is shown beside it everywhere. The 8 of 9 is reported as 8 of 9.
 
 ## Limits: what this does not prove
@@ -324,6 +325,9 @@ corporate-treasury-arbitrage-dossier/
 ├── sql/
 │   └── 02_analytical_views.sql  # stage 2: 1 table, 1 scored table, 17 views
 ├── visuals/
+│   ├── design/  # banner and headline-number cards for this README (static images)
+│   │   ├── banner.svg
+│   │   └── headline_numbers.svg
 │   ├── figures/  # six static figures (dark theme, for screen)
 │   │   ├── fig1_spend_response_to_btc.png
 │   │   ├── fig2_event_study.png
@@ -349,7 +353,7 @@ corporate-treasury-arbitrage-dossier/
 └── requirements.txt  # pinned package versions
 ```
 
-Tracked files: **51** (the three documents above plus the licence and this README are the last files added).
+Tracked files: **53** (the three documents, the licence, the two design images and this README are the last files added).
 
 ## Result file dictionary
 

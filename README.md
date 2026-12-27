@@ -46,7 +46,7 @@ All figures below are read from the committed files in `results/`. Rows marked *
 |:---|:---|:---|:---|
 | Do crypto customers' spend levels follow Bitcoin, and after how long? | Yes. Spend peaks **4 days** after a Bitcoin move. After a +10% Bitcoin day, daily spend of the crypto group peaks at **+5.1%** (90% band 4.6 to 5.7). | recovery check | `04_distributed_lag_profile.csv`, `06_lag_summary.csv` |
 | How big is the total effect? | `long_run_sum` = **2.71** (90% interval 2.47 to 2.89) against **3.00** planted | recovery check | `06_lag_summary.csv`, `14_ground_truth_validation.json` |
-| Does the method pass its own pre-set tests? | **8 of 9** pass marks. The placebo mark `V2_placebo_clean` **fails marginally** (see [Validation scorecard](#validation-scorecard)). | recovery check | `14_ground_truth_validation.json` |
+| Does the method pass the nine pass marks in its own script? | **8 of 9** pass marks. The placebo mark `V2_placebo_clean` **fails marginally** (see [Validation scorecard](#validation-scorecard)). | recovery check | `14_ground_truth_validation.json` |
 | After a Bitcoin crash, what happens to spend? | Across **25** crash days, crypto-customer spend averages **-4.6%** on days 3 to 7. The placebo group averages **+0.1%**. | recovery check | `10_event_study_summary.csv`, `11_btc_crash_days.csv` |
 | Can individual accounts be sorted by sensitivity? | Yes, on days the sorting never saw. Out-of-sample long-run effect: **HIGH 3.07**, **MODERATE 2.04**, **NO_DETECTABLE 0.10** (1,004 holdout days). | recovery check | `09_cohort_holdout_response.csv` |
 | How exposed is current revenue? | **39.7%** of trailing revenue comes from customers the CRM labels crypto. Behaviour-based cohorts can confirm only **7.8%** as responsive. **66.6%** sits in accounts too new to score. | observed | `13_revenue_exposure.csv` |
@@ -101,7 +101,7 @@ Static figures are drawn by `scripts/05_export_visual_layers.py` with `matplotli
 
 ![Figure 1: crypto-customer spend response to a Bitcoin move](visuals/figures/fig1_spend_response_to_btc.png)
 
-After a +10% Bitcoin day, crypto-customer daily spend peaks at **+5.1% on day 4**. The placebo group stays flat. This is the planted channel being recovered, which is why it is labelled a recovery check. Interactive version: [Fig 1](https://public.flourish.studio/visualisation/31310052/).
+After a +10% Bitcoin day, crypto-customer daily spend peaks at **+5.1% on day 4**. The placebo group stays near zero, with one small dip: **-0.5% on day 1**, whose 90% band (-0.9% to -0.1%) sits just below zero. Every later day is within 0.04% of zero (`07_impulse_response.csv`). That dip is part of the same near-miss as `V2_placebo_clean` (see [Validation scorecard](#validation-scorecard)). The crypto-customer response is the planted channel being recovered, which is why this figure is labelled a recovery check. Interactive version: [Fig 1](https://public.flourish.studio/visualisation/31310052/).
 
 ### Figure 2: what happens after a crash?
 
@@ -199,7 +199,7 @@ The indigo and slate pair is close in lightness, so series are also named in leg
 
 ## Validation scorecard
 
-The nine pass marks are written into `scripts/03_lag_diagnostics.py` before any run. Stage 9 checks them against the planted truth, read last. A failed mark is reported as `FAIL` and never reworded.
+The nine pass marks are the `PASS_MARKS` constants in `scripts/03_lag_diagnostics.py`. Stage 9 checks them against the planted truth, read last. One definition changed after a run: `V4_mean_lag` was corrected after the first test run on the demo database (not on real Bitcoin data), because it compared the recovered mean lag with the planted one over all 10 lags while the profile keeps only `K` lags. The script header explains it, and the uncut comparison is still saved as `planted_mean_lag_full` in `14_ground_truth_validation.json`. The first commit holds the code and its results together, so the history cannot show the order of any other mark. A failed mark is reported as `FAIL`.
 
 | Mark | Test | Result | Detail |
 |:---|:---|:---|:---|
@@ -221,7 +221,7 @@ The nine pass marks are written into `scripts/03_lag_diagnostics.py` before any 
 | # | Limit | Where you can see it |
 |:---|:---|:---|
 | 1 | **The customers are simulated and the effect is planted.** Figures 1 to 3 test the method, not the market. A real ledger could show a weaker, stronger or absent channel. | `data/ground_truth_dgp.json` |
-| 2 | **The placebo is not perfectly clean** (see the trap above). | `03_existence_tests.csv`, `08_sensitivity_grid.csv` |
+| 2 | **The placebo is not perfectly clean** (see the trap above), and **the order of the pass marks cannot be shown**: the first commit holds the code and its results together, and `V4_mean_lag` was corrected once after a demo run (see the [Validation scorecard](#validation-scorecard)). | `03_existence_tests.csv`, `08_sensitivity_grid.csv`, header of `scripts/03_lag_diagnostics.py` |
 | 3 | **About 9 independent periods.** The 456 windows start every 7 days, so they overlap heavily. Windows 1 and 2 of the five worst years start in December 2017 and November 2021, and 271 of the 456 windows are bull markets. The 26% and 51% lines are descriptions of this history, not forecasts, and the 26% line rests on a single window ([Finding 2](docs/FINDINGS_AND_RECOMMENDATIONS.md#finding-2-the-26-limit-is-one-windows-arithmetic-computed)). | `20_runway_inputs.csv`, `26_allocation_curve.csv`, `23_worst_windows_monthly.csv` |
 | 4 | **Starting runway, operating cost and the floor are assumptions.** The ledger has no cost or cash data. In 11 of 18 assumption combinations the company breaches the floor even with no Bitcoin. The allocation line only means something where the base case is already safe (7 of 18 combinations). | `20_runway_inputs.csv` (`kind = ASSUMED`), `24_assumption_grid.csv` |
 | 5 | **The estimated channel is transient.** Crypto revenue falls for about a week after a crash, then recovers. If it stayed down instead (an assumed alternative, not estimated from any data), 25% in Bitcoin would add a breach in 5.0% of windows and the 26% line would not hold. | `25_robustness.csv` (`ASSUMED_PERSISTENT`) |

@@ -331,7 +331,7 @@ I would also report the false-alarm rate of the test on a null series (Finding 9
 6. **There is no sell-down policy.** The model sells Bitcoin only when cash runs out. A real treasury would rebalance, and I do not model it.
 7. **Cohort sorting uses one signal.** A single 14-day lagged return decides the cohorts, and `V9_cohort_precision` treats the CRM label as the truth, which is itself imperfect.
 8. **Two revenue bases are used.** The runway model uses the last three months and the cohort view uses the last 90 days. The shares agree to the first decimal, but it is one more thing to explain.
-9. **The HAC test over-rejects** (Finding 9), and I report its p-value beside the permutation p-value for that reason. I did not change the pass mark after seeing the result.
+9. **The HAC test over-rejects** (Finding 9), and I report its p-value beside the permutation p-value for that reason. The header of `scripts/03_lag_diagnostics.py` records one pass-mark correction after a demo run, to `V4_mean_lag`, and none to `V2_placebo_clean`.
 
 ## What was not verified or left out
 

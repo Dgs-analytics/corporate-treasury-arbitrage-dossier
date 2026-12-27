@@ -1,13 +1,21 @@
+<p align="center">
+  <img src="../visuals/design/findings_header.svg" alt="In this model, the allocation is the third question, not the first. Map of the nine findings: 1 the reserve drives the loss, 2 the 26% limit is one window, 3 the tail is two or three episodes, 4 the limit moves with the floor, 5 above 25% forced selling, 6 the base case beats the allocation, 7 flips if lost revenue stays down (computed on an assumed channel), 8 cohorts cover little revenue, 9 placebo near-miss is a test-size problem (post hoc). Findings 1 to 6 and 8 are computed. Five recommendations follow." width="100%">
+</p>
+
 # Findings and Recommendations: `docs/FINDINGS_AND_RECOMMENDATIONS.md`
 
 > What the committed results say about holding Bitcoin in a seed-stage SaaS reserve, what I would do about it, and what I did not test. Written by `Dgs-analytics`.
 
+> [!IMPORTANT]
 > ⚠️ **[SYNTHETIC DATA NOTICE]**: Bitcoin prices are real. The customer ledger is simulated by the same author who wrote the tests and the model, and the Bitcoin-to-spend effect is planted in one customer group. Findings about customers show that the method works. Findings about runway are model outputs on stated assumptions. Neither says what a real company's customers will do.
 
+> [!NOTE]
 > ⚠️ **[SCOPE BOUNDARY]**: No code was added to the repository for this document. Findings 1 to 8 are computed from the committed files in `results/` and can be reproduced by hand or in a spreadsheet, and each names its file and columns. Finding 9 is **post hoc scratch work** that needs the git-ignored price panel and a script that is not committed. It is labelled that way, and I do not rely on it for any recommendation. Every finding is marked **Computed**, **Post hoc** or **Proposed**.
 
+> [!WARNING]
 > ⚠️ **[SAMPLE ARTIFACT]**: The 456 runway windows overlap heavily. Where a finding counts windows, read it as a count of overlapping views of a few market episodes (Finding 3).
 
+> [!NOTE]
 > ⚠️ **[ILLUSTRATIVE ASSUMPTION]**: Operating cost (1.25 times revenue), starting runway (24 months), the 6-month floor and the 5% tolerance are stand-ins for figures the business would supply. The ledger holds no cost or cash data.
 
 ## Bottom line
@@ -251,6 +259,7 @@ The estimated channel is transient: crypto-customer revenue falls for about a we
 
 The model reports runway in months. The board will ask what that is in dollars. These are the observed inputs and the assumed ones, kept apart.
 
+> [!NOTE]
 > ⚠️ **[ILLUSTRATIVE ASSUMPTION]**: The reserve in dollars is not observed. It is derived from an assumed starting runway. Every dollar figure below scales with that assumption.
 
 **Formulas**

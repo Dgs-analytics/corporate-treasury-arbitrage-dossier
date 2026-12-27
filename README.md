@@ -193,7 +193,7 @@ Colour follows the entity, never the rank, so a series keeps its colour in every
 | Allocation ramp, darker means less | Dark amber to amber | `#964F00` 5%, `#B26600` 10%, `#CF7D06` 25%, `#E8960F` 50% | Figure 6 lines |
 | Backdrop, card, text | Midnight | `#0A1022`, `#121C3A`, `#F3F5FC` | All figures |
 
-The banner, headline cards and summary header in [`visuals/design/`](visuals/design/) use the same palette. They are static images: the banner chart is `window_rank = 1` of `23_worst_windows_monthly.csv` (months 0 to 12 for 0%, 25% and 50% in Bitcoin), the summary header bars are the `BEAR` and `ALL` rows of `22_scenario_summary.csv`, and the four card numbers are copied from the table above, so none of them update if the results are re-run.
+The banner, headline cards, summary header and findings header in [`visuals/design/`](visuals/design/) use the same palette. They are static images: the banner chart is `window_rank = 1` of `23_worst_windows_monthly.csv` (months 0 to 12 for 0%, 25% and 50% in Bitcoin), the summary header bars are the `BEAR` and `ALL` rows of `22_scenario_summary.csv`, the findings header lists the nine finding titles of [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md), and the four card numbers are copied from the table above, so none of them update if the results are re-run.
 
 The indigo and slate pair is close in lightness, so series are also named in legends and hover popups. The figures are made for screen, not print. `scripts/05_export_visual_layers.py --theme light` can draw an optional print set into `visuals/figures_print/`, which is not committed.
 
@@ -325,9 +325,10 @@ corporate-treasury-arbitrage-dossier/
 ├── sql/
 │   └── 02_analytical_views.sql  # stage 2: 1 table, 1 scored table, 17 views
 ├── visuals/
-│   ├── design/  # banner, headline-number cards and summary header (static images)
+│   ├── design/  # banner, headline cards, summary and findings headers (static images)
 │   │   ├── banner.svg
 │   │   ├── exec_summary_header.svg
+│   │   ├── findings_header.svg
 │   │   └── headline_numbers.svg
 │   ├── figures/  # six static figures (dark theme, for screen)
 │   │   ├── fig1_spend_response_to_btc.png
@@ -354,7 +355,7 @@ corporate-treasury-arbitrage-dossier/
 └── requirements.txt  # pinned package versions
 ```
 
-Tracked files: **54** (the three documents, the licence, the three design images and this README are the last files added).
+Tracked files: **55** (the three documents, the licence, the four design images and this README are the last files added).
 
 ## Result file dictionary
 

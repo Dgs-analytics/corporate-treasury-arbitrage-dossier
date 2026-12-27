@@ -359,11 +359,17 @@ def fig1(d, ctx):
                         "crypto_customers_pct": pct_from_log(w.response_level), "crypto_customers_lo90": pct_from_log(w.ci90_lo), "crypto_customers_hi90": pct_from_log(w.ci90_hi),
                         "general_b2b_pct": pct_from_log(b.response_level), "general_b2b_lo90": pct_from_log(b.ci90_lo), "general_b2b_hi90": pct_from_log(b.ci90_hi)})
     peak = out.loc[out.crypto_customers_pct.abs().idxmax()]
+    # The placebo is not perfectly flat: say so on the figure whenever its day-1 band excludes zero.
+    p1 = out[out.horizon_days == 1]
+    placebo_note = ""
+    if len(p1) and (float(p1.general_b2b_hi90.iloc[0]) < 0 or float(p1.general_b2b_lo90.iloc[0]) > 0):
+        placebo_note = (f"Placebo day 1: {float(p1.general_b2b_pct.iloc[0]):+.1f}% (90% band {float(p1.general_b2b_lo90.iloc[0]):.1f}% to "
+                        f"{float(p1.general_b2b_hi90.iloc[0]):.1f}%), part of the near-miss behind mark V2_placebo_clean.")
     fig, ax = new_fig("Fig 1  ·  Recovery check: lag structure",
                       f"Recovered: crypto-customer spend peaks {int(peak.horizon_days)} days after a Bitcoin move",
                       f"Change in daily spend after a +{BTC_MOVE * 100:.0f}% Bitcoin day, with 90% bands. The crypto channel is planted in the synthetic ledger, "
-                      "so this tests whether the method finds it. General B2B is the placebo and should stay flat.",
-                      src_note(ctx["demo"], ctx["btc_origin"]), ctx["demo"],
+                      "so this tests whether the method finds it. General B2B is the placebo and should stay near zero.",
+                      src_note(ctx["demo"], ctx["btc_origin"], extra=placebo_note), ctx["demo"],
                       legend_items=[("line", INDIGO, "Crypto customers (exposed)"), ("line", SLATE, "General B2B (placebo)")])
     style(ax)
     x = out.horizon_days.to_numpy()

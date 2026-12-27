@@ -1,9 +1,15 @@
+<p align="center">
+  <img src="visuals/design/exec_summary_header.svg" alt="The Bitcoin in the reserve, not the revenue it puts at risk, drives the runway loss. Chart: median runway lost to the reserve in a bear market, by share of the reserve in Bitcoin. 5% loses 0.65 months, 10% loses 1.31, 25% loses 3.27 and 50% loses 6.55. Share of all 456 replayed windows with an added breach of the 6-month floor: 0.0%, 0.0%, 0.0% and 4.2%. Model output on a simulated company." width="100%">
+</p>
+
 # Executive Summary: Bitcoin in the Reserve and the 12-Month Cash Runway
 
 > For the board of a seed-stage SaaS company weighing a corporate Bitcoin reserve. Written by `Dgs-analytics`. Full evidence is in [`README.md`](README.md) and [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md).
 
+> [!IMPORTANT]
 > ⚠️ **[SYNTHETIC DATA NOTICE]**: Bitcoin prices are real. The customer ledger is simulated, and the link between Bitcoin and customer spend is planted in one customer group. The customer findings below show that the method works. They do not show what your customers do.
 
+> [!NOTE]
 > ⚠️ **[ILLUSTRATIVE ASSUMPTION]**: Starting runway (24 months), operating cost (1.25 times revenue) and the runway floor (6 months) are stand-ins. The ledger holds no cost or cash data. Replace them with your own figures before relying on any runway number.
 
 ## Bottom line

@@ -48,10 +48,9 @@ number can be rechecked in a spreadsheet). Demo runs write to
 data/raw/demo_results/ which is git-ignored, so demo numbers cannot be committed
 by accident.
 
-PASS MARKS (fixed in the code BEFORE any run, in the PASS_MARKS block below)
----------------------------------------------------------------------------
-They are checked in stage 9. A failed mark is reported as FAIL and is never
-hidden or reworded.
+PASS MARKS (the PASS_MARKS block below)
+---------------------------------------
+They are checked in stage 9. A failed mark is reported as FAIL and is not hidden.
 
 One definition was corrected after the first test run on the synthetic demo
 database (not on real BTC data): V4 originally compared the recovered mean lag
@@ -110,7 +109,7 @@ VERTICALS = {"WEB3_CRYPTO": "idx_web3_crypto_dow_adj", "GENERAL_B2B": "idx_gener
 EXPOSED, PLACEBO = "WEB3_CRYPTO", "GENERAL_B2B"
 COHORT_ORDER = ["HIGH_SENSITIVITY", "MODERATE_SENSITIVITY", "NO_DETECTABLE_RESPONSE", "INSUFFICIENT_HISTORY"]
 
-# PASS MARKS: decided before the first run, checked in stage 9.
+# PASS MARKS: constants checked in stage 9 (V4 was corrected once after a demo run, see the file header).
 PASS_MARKS = {
     "V1_exposed_channel_detected": "WEB3_CRYPTO: HAC Granger p < 0.05 AND permutation p < 0.05",
     "V2_placebo_clean": "GENERAL_B2B: HAC Granger p >= 0.05 AND permutation p >= 0.05 (a 5 percent false alarm risk is built in)",
@@ -574,7 +573,7 @@ def main() -> None:
     if validation["status"] == "RUN":
         for k, v in validation["checks"].items():
             print(f"[{v['result']}] {k:28s} {v['detail']}")
-        print(f"\n{validation['n_pass']} of {validation['n_total']} pass marks met. Pass marks were fixed before the run (V4 definition corrected once, see file header).")
+        print(f"\n{validation['n_pass']} of {validation['n_total']} pass marks met. Pass marks are the PASS_MARKS constants (V4 definition corrected once after a demo run, see file header).")
     else:
         print(validation)
 

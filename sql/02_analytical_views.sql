@@ -89,8 +89,9 @@ DROP TABLE IF EXISTS analysis_params;
 
 /* ---------------------------------------------------------------------------
    1. PARAMETERS
-   Every threshold below was fixed BEFORE looking at any result and is not tuned
-   against the synthetic ground truth. Edit a value here and re-run the file to
+   Every threshold below is a plain constant set in this file. No other code in
+   this repository changes it, and nothing here reads the synthetic ground truth.
+   Edit a value here and re-run the file to
    change the whole analysis.
    --------------------------------------------------------------------------- */
 
@@ -118,7 +119,7 @@ INSERT INTO analysis_params (param_key, numeric_value, text_value, description) 
                         This is the behavioral signal. It is strictly lagged, so
                         a customer cannot react to a price they have not seen yet.
    The window is 14 days on purpose: two billing weeks. It is wider than any lag
-   the analysis expects, and it is not tuned to the planted lag.
+   the distributed-lag profile uses (10 lags).
    drawdown_365d      : close divided by the highest close of the last 365 days
                         (shorter window during 2017) minus 1. Always zero or less.
    variance_30d       : variance of daily log returns over the last 30 days.

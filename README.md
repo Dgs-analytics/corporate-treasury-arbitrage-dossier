@@ -348,6 +348,7 @@ corporate-treasury-arbitrage-dossier/
 │       ├── fig6_worst_window_1_wide.csv
 │       ├── fig6_worst_windows_by_window.csv
 │       └── fig6_worst_windows_long.csv
+├── .gitattributes  # makes GitHub count the SQL file in its language bar
 ├── .gitignore  # keeps the local database and the full price series out of the repo
 ├── EXECUTIVE_SUMMARY.md  # two-page board-level answer
 ├── LICENSE  # licence terms
@@ -355,7 +356,7 @@ corporate-treasury-arbitrage-dossier/
 └── requirements.txt  # pinned package versions
 ```
 
-Tracked files: **55** (the three documents, the licence, the four design images and this README are the last files added).
+Tracked files: **56** (`.gitattributes` is the last file added, after the three documents, the licence, the four design images and this README).
 
 ## Result file dictionary
 

@@ -31,8 +31,8 @@ A seed-stage SaaS board is considering the MicroStrategy playbook: move part of 
 
 | If you have | Open | What you get |
 |:---|:---|:---|
-| ⏱️ 2 minutes | [`EXECUTIVE_SUMMARY.md`](EXECUTIVE_SUMMARY.md) | The board-level answer, the limit, and the three things to decide first |
-| 📑 10 minutes | [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) | Computed findings, tested limits, recommendations with owners, and what was not tested |
+| ⏱️ 4 minutes | [`EXECUTIVE_SUMMARY.md`](EXECUTIVE_SUMMARY.md) | The board-level answer, the limit, and the three things to decide first |
+| 📑 20 minutes | [`docs/FINDINGS_AND_RECOMMENDATIONS.md`](docs/FINDINGS_AND_RECOMMENDATIONS.md) | Computed findings, tested limits, recommendations with owners, and what was not tested |
 | 🖼️ 1 minute, visual only | [The six figures](#the-six-figures) | Six annotated charts, each with its one-line finding |
 | 🖱️ Want to hover and click | [Interactive charts on Flourish](#interactive-charts-on-flourish) | Seven public charts (Figure 3 is two charts) |
 | 🔎 Want to check a number | [Result file dictionary](#result-file-dictionary) | Every number in this repository comes from a small CSV or JSON file in [`results/`](results/) |
@@ -44,7 +44,7 @@ All figures below are read from the committed files in `results/`. Rows marked *
 
 | Question | Answer in this repository | Kind | Evidence file |
 |:---|:---|:---|:---|
-| Do crypto customers' spend levels follow Bitcoin, and after how long? | Yes. Spend peaks **4 days** after a Bitcoin move. After a +10% Bitcoin day, daily spend of the crypto group peaks at **+5.1%** (90% band 4.6 to 5.7). | recovery check | `04_distributed_lag_profile.csv`, `06_lag_summary.csv` |
+| Do crypto customers' spend levels follow Bitcoin, and after how long? | Yes. Spend peaks **4 days** after a Bitcoin move. After a +10% Bitcoin day, daily spend of the crypto group peaks at **+5.1%** (90% band 4.6 to 5.7). | recovery check | `07_impulse_response.csv`, `06_lag_summary.csv` |
 | How big is the total effect? | `long_run_sum` = **2.71** (90% interval 2.47 to 2.89) against **3.00** planted | recovery check | `06_lag_summary.csv`, `14_ground_truth_validation.json` |
 | Does the method pass the nine pass marks in its own script? | **8 of 9** pass marks. The placebo mark `V2_placebo_clean` **fails marginally** (see [Validation scorecard](#validation-scorecard)). | recovery check | `14_ground_truth_validation.json` |
 | After a Bitcoin crash, what happens to spend? | Across **25** crash days, crypto-customer spend averages **-4.6%** on days 3 to 7. The placebo group averages **+0.1%**. | recovery check | `10_event_study_summary.csv`, `11_btc_crash_days.csv` |
@@ -101,7 +101,7 @@ Static figures are drawn by `scripts/05_export_visual_layers.py` with `matplotli
 
 ![Figure 1: crypto-customer spend response to a Bitcoin move](visuals/figures/fig1_spend_response_to_btc.png)
 
-After a +10% Bitcoin day, crypto-customer daily spend peaks at **+5.1% on day 4**. The placebo group stays near zero, with one small dip: **-0.5% on day 1**, whose 90% band (-0.9% to -0.1%) sits just below zero. Every later day is within 0.04% of zero (`07_impulse_response.csv`). That dip is part of the same near-miss as `V2_placebo_clean` (see [Validation scorecard](#validation-scorecard)). The crypto-customer response is the planted channel being recovered, which is why this figure is labelled a recovery check. Interactive version: [Fig 1](https://public.flourish.studio/visualisation/31310052/).
+After a +10% Bitcoin day, crypto-customer daily spend peaks at **+5.1% on day 4**. The placebo group stays near zero, with one small dip: **-0.5% on day 1**, whose 90% band (-0.9% to -0.1%) sits just below zero. Every later day is within 0.04% of zero (`07_impulse_response.csv`). That dip is part of the same near-miss as `V2_placebo_clean` (see [Validation scorecard](#validation-scorecard)). The crypto-customer response is the planted channel being recovered, which is why this figure is labelled a recovery check. The distributed-lag profile in `04_distributed_lag_profile.csv` is a second estimate of the same response and peaks at +5.6% on day 4. Interactive version: [Fig 1](https://public.flourish.studio/visualisation/31310052/).
 
 ### Figure 2: what happens after a crash?
 
